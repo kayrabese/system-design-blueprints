@@ -1,0 +1,69 @@
+name: Daily System Design Blueprint Generator
+
+on:
+  schedule:
+    # UTC 06:00 - 21:00 arasi saatlik kontrol (TR saatiyle 09:00 - 00:00, 16 slot/gun).
+    # Script her gun 3-6 arasi degisken bir hedef secer ve slotlara dogal olarak yayar.
+    - cron: "0 6-21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: system-design-blueprints-main
+  cancel-in-progress: false
+
+jobs:
+  generate-and-commit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install pytest
+        run: pip install pytest
+
+      - name: Generate next system design blueprint via Gemini API
+        id: gen
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM_MODELS: "gemini-2.5-flash,gemini-2.5-flash-lite"
+          DAILY_MIN_BLUEPRINTS: "3"
+          DAILY_MAX_BLUEPRINTS: "6"
+          WINDOW_END_HOUR_UTC: "21"
+          JITTER_MAX_SECONDS: "120"
+          FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
+        run: python scripts/generate_blueprint.py
+
+      - name: Run quality gate (pytest)
+        if: steps.gen.outputs.has_new_blueprint == 'true'
+        run: pytest -v tests/
+
+      - name: Commit and push to main
+        if: steps.gen.outputs.has_new_blueprint == 'true'
+        env:
+          COMMIT_NAME: ${{ secrets.COMMIT_NAME }}
+          COMMIT_EMAIL: ${{ secrets.COMMIT_EMAIL }}
+        run: |
+          AUTHOR_NAME="${COMMIT_NAME:-${{ github.actor }}}"
+          AUTHOR_EMAIL="${COMMIT_EMAIL:-${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com}"
+
+          git config user.name "$AUTHOR_NAME"
+          git config user.email "$AUTHOR_EMAIL"
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "Commit edilecek degisiklik yok."
+            exit 0
+          fi
+
+          git commit -m "docs(design): add ${{ steps.gen.outputs.blueprint_id }} (${{ steps.gen.outputs.blueprint_category }})"
+          git pull --rebase origin main
+          git push origin main

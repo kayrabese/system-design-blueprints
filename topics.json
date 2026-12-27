@@ -1,0 +1,122 @@
+[
+  {
+    "id": "001_url_shortener",
+    "title": "Yüksek Ölçekli URL Kısaltıcı (TinyURL)",
+    "category": "Core Web Systems",
+    "scale": "100M DAU · 10:1 Read/Write",
+    "description": "Base62 ID üretimi, dağıtık anahtar servisi, önbellekleme ve 301/302 yönlendirme mimarisi.",
+    "status": "pending"
+  },
+  {
+    "id": "002_distributed_rate_limiter",
+    "title": "Dağıtık API Rate Limiter",
+    "category": "Infrastructure",
+    "scale": "500K RPS · <5ms p99",
+    "description": "Redis Lua script ile Token Bucket / Sliding Window Counter, çok bölgeli senkronizasyon ve fail-open stratejisi.",
+    "status": "pending"
+  },
+  {
+    "id": "003_realtime_chat_system",
+    "title": "Gerçek Zamanlı Mesajlaşma Sistemi (WhatsApp / Slack)",
+    "category": "Real-Time Systems",
+    "scale": "50M DAU · WebSocket",
+    "description": "Kalıcı WebSocket bağlantıları, presence servisi, mesaj sıralama, offline kuyruk ve uçtan uca teslim garantisi.",
+    "status": "pending"
+  },
+  {
+    "id": "004_notification_platform",
+    "title": "Çok Kanallı Bildirim Platformu (Push, SMS, E-posta)",
+    "category": "Event-Driven",
+    "scale": "10M Bildirim / Gün",
+    "description": "Öncelikli Kafka kuyrukları, şablon motoru, kullanıcı tercih filtresi, retry/DLQ ve hız sınırlama mimarisi.",
+    "status": "pending"
+  },
+  {
+    "id": "005_rag_knowledge_engine",
+    "title": "Üretim Ölçeğinde Enterprise RAG Motoru",
+    "category": "AI Systems",
+    "scale": "10M Doküman · Hybrid Search",
+    "description": "Doküman parçalama pipeline'ı, vektör + BM25 hibrit arama, reranking, izin (ACL) filtreleme ve önbellekleme.",
+    "status": "pending"
+  },
+  {
+    "id": "006_payment_ledger_system",
+    "title": "Çift Kayıtlı Ödeme ve Muhasebe Sistemi (Ledger)",
+    "category": "FinTech",
+    "scale": "5K TPS · Güçlü Tutarlılık",
+    "description": "Idempotency key, double-entry defter modeli, outbox deseni, ödeme sağlayıcı uzlaştırması (reconciliation).",
+    "status": "pending"
+  },
+  {
+    "id": "007_news_feed_system",
+    "title": "Sosyal Medya Akış Sistemi (News Feed)",
+    "category": "Core Web Systems",
+    "scale": "100M DAU · Hibrit Fan-out",
+    "description": "Normal kullanıcılar için fan-out-on-write, ünlüler için fan-out-on-read hibrit yaklaşımı ve sıralama servisi.",
+    "status": "pending"
+  },
+  {
+    "id": "008_ml_feature_store",
+    "title": "Gerçek Zamanlı ve Çevrimdışı ML Feature Store",
+    "category": "AI Systems",
+    "scale": "100K Feature Read/sn",
+    "description": "Online (Redis/DynamoDB) ve offline (Parquet/Iceberg) depolama, point-in-time join ve training-serving skew önleme.",
+    "status": "pending"
+  },
+  {
+    "id": "009_webhook_delivery_engine",
+    "title": "Güvenilir Webhook Teslim Motoru",
+    "category": "Event-Driven",
+    "scale": "50K Event/sn",
+    "description": "HMAC imza doğrulama, exponential backoff retry, circuit breaker, tenant izolasyonu ve dead-letter yönetimi.",
+    "status": "pending"
+  },
+  {
+    "id": "010_distributed_job_scheduler",
+    "title": "Dağıtık Zamanlanmış Görev Yöneticisi (Cron / Workflow)",
+    "category": "Infrastructure",
+    "scale": "1M Aktif Görev",
+    "description": "Lease/heartbeat tabanlı liderlik, at-least-once çalıştırma, zaman bölümlendirme ve worker ölçekleme.",
+    "status": "pending"
+  },
+  {
+    "id": "011_search_autocomplete",
+    "title": "Düşük Gecikmeli Arama Otomatik Tamamlama (Typeahead)",
+    "category": "Search & Data",
+    "scale": "100K QPS · <50ms",
+    "description": "Ağırlıklı Trie önbelleği, çevrimdışı frekans toplama (MapReduce/Spark), CDN edge önbellekleme ve sharding.",
+    "status": "pending"
+  },
+  {
+    "id": "012_video_streaming_platform",
+    "title": "Video Yükleme ve Akış Platformu (YouTube / VOD)",
+    "category": "Media Systems",
+    "scale": "50M DAU · Adaptive Bitrate",
+    "description": "Parçalı yükleme, DAG tabanlı HLS/DASH transcoding pipeline'ı, nesne depolama ve çoklu CDN dağıtımı.",
+    "status": "pending"
+  },
+  {
+    "id": "013_distributed_cache_cluster",
+    "title": "Dağıtık Bellek İçi Önbellek Kümesi",
+    "category": "Infrastructure",
+    "scale": "1M Ops/sn · Consistent Hashing",
+    "description": "Sanal düğümlü consistent hashing, cache stampede koruması, LRU tahliye ve replikasyon stratejileri.",
+    "status": "pending"
+  },
+  {
+    "id": "014_ride_hailing_dispatch",
+    "title": "Konum Tabanlı Sürücü-Yolcu Eşleştirme Sistemi",
+    "category": "Geo-Spatial Systems",
+    "scale": "1M Aktif Sürücü",
+    "description": "Geohash / H3 indeksleme, anlık konum akışı, ETA tahmini, dağıtık kilit ile çifte eşleşme önleme.",
+    "status": "pending"
+  },
+  {
+    "id": "015_llm_inference_gateway",
+    "title": "Çok Modelli LLM Inference Gateway & Kota Yöneticisi",
+    "category": "AI Systems",
+    "scale": "20K RPS · Streaming SSE",
+    "description": "Token tabanlı hız sınırlama, semantic cache, model fallback yönlendirmesi, maliyet takibi ve streaming proxy.",
+    "status": "pending"
+  }
+]
