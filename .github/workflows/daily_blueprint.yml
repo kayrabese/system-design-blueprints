@@ -3,19 +3,20 @@ name: Daily System Design Blueprint Generator
 on:
   schedule:
     # UTC 06:00 - 21:00 arasi saatlik kontrol (TR saatiyle 09:00 - 00:00, 16 slot/gun).
-    # Script her gun 3-6 arasi degisken bir hedef secer ve slotlara dogal olarak yayar.
+    # Script her gun 3-6 arasi degisken bir hedef secer ve bot uzerinden PR acar.
     - cron: "0 6-21 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: system-design-blueprints-main
   cancel-in-progress: false
 
 jobs:
-  generate-and-commit:
+  generate-and-pr:
     runs-on: ubuntu-latest
 
     steps:
@@ -46,17 +47,15 @@ jobs:
         if: steps.gen.outputs.has_new_blueprint == 'true'
         run: pytest -v tests/
 
-      - name: Commit and push to main
+      - name: Open Pull Request for Human Review
         if: steps.gen.outputs.has_new_blueprint == 'true'
         env:
-          COMMIT_NAME: ${{ secrets.COMMIT_NAME }}
-          COMMIT_EMAIL: ${{ secrets.COMMIT_EMAIL }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          AUTHOR_NAME="${COMMIT_NAME:-${{ github.actor }}}"
-          AUTHOR_EMAIL="${COMMIT_EMAIL:-${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com}"
-
-          git config user.name "$AUTHOR_NAME"
-          git config user.email "$AUTHOR_EMAIL"
+          BRANCH="blueprint/${{ steps.gen.outputs.blueprint_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
           git add -A
 
           if git diff --cached --quiet; then
@@ -65,5 +64,20 @@ jobs:
           fi
 
           git commit -m "docs(design): add ${{ steps.gen.outputs.blueprint_id }} (${{ steps.gen.outputs.blueprint_category }})"
-          git pull --rebase origin main
-          git push origin main
+          git push --force origin "$BRANCH"
+
+          if [ "$(gh pr list --head "$BRANCH" --base main --state open --json number --jq 'length')" -gt 0 ]; then
+            echo "Bu branch icin zaten acik bir PR mevcut; branch guncellendi."
+          else
+            gh pr create \
+              --title "docs(design): ${{ steps.gen.outputs.blueprint_title }}" \
+              --body "### 🏗️ Otomatik Sistem Tasarımı Blueprint'i
+
+          - **Blueprint ID:** \`${{ steps.gen.outputs.blueprint_id }}\`
+          - **Kategori:** \`${{ steps.gen.outputs.blueprint_category }}\`
+          - **Kalite Kapısı:** Mermaid + yapısal doğrulama ve \`pytest\` başarıyla geçti ✅
+
+          **Files changed** sekmesinden diyagramı ve mimari kararları inceleyip **Approve & Merge** edebilirsin." \
+              --base main \
+              --head "$BRANCH"
+          fi
