@@ -128,6 +128,14 @@ class TestSystemDesignBlueprints(unittest.TestCase):
         errs_html = gb.validate_blueprint_markdown(html_md)
         self.assertTrue(any("HTML etiketi" in e for e in errs_html))
 
+        unbalanced_quote_md = VALID_BLUEPRINT_MD.replace('LB["Load Balancer (L7)"]', 'LB["Load Balancer (L7)]')
+        errs_quote = gb.validate_blueprint_markdown(unbalanced_quote_md)
+        self.assertTrue(any("dengesiz cift tirnak" in e for e in errs_quote))
+
+        unbalanced_bracket_md = VALID_BLUEPRINT_MD.replace('LB["Load Balancer (L7)"]', 'LB["Load Balancer (L7)"')
+        errs_bracket = gb.validate_blueprint_markdown(unbalanced_bracket_md)
+        self.assertTrue(any("dengesiz koseli parantez" in e for e in errs_bracket))
+
     def test_daily_target_varies_between_3_and_6_and_pacing_hits_target(self) -> None:
         targets = [gb.get_daily_target(f"2026-12-{day:02d}", 3, 6) for day in range(1, 31)]
         self.assertTrue(all(3 <= t <= 6 for t in targets))

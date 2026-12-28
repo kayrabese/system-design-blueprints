@@ -271,6 +271,13 @@ def validate_blueprint_markdown(md_text: str) -> list[str]:
                 errors.append(f"Mermaid blogu #{idx} icinde baglanti/ok tanimi bulunamadi.")
             if "<br" in block.lower() or "<div" in block.lower():
                 errors.append(f"Mermaid blogu #{idx} icinde HTML etiketi kullanilmamali.")
+            for line_no, raw_ln in enumerate(lines[1:], start=2):
+                if raw_ln.count('"') % 2 != 0:
+                    errors.append(f"Mermaid blogu #{idx} satir {line_no}: dengesiz cift tirnak.")
+                    break
+                if raw_ln.count("[") != raw_ln.count("]"):
+                    errors.append(f"Mermaid blogu #{idx} satir {line_no}: dengesiz koseli parantez.")
+                    break
 
     return errors
 
