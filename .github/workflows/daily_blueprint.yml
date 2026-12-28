@@ -50,7 +50,7 @@ jobs:
       - name: Open Pull Request for Human Review
         if: steps.gen.outputs.has_new_blueprint == 'true'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
           BRANCH="blueprint/${{ steps.gen.outputs.blueprint_id }}"
           git config user.name "github-actions[bot]"
