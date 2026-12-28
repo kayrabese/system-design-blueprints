@@ -10,7 +10,7 @@ Her gün otomatik olarak gerçek dünya **Sistem Tasarımı (System Design)** pr
    - Gerekli teknik bölümlerin eksiksizliği (Gereksinimler, Kapasite Tahmini, Mimari, Veri Modeli & API, Trade-off, Ölçekleme)
    - En az 1 geçerli **Mermaid** mimari diyagramı (`flowchart` / `sequenceDiagram` / `erDiagram` sözdizimi ve ok/parantez kontrolü)
    - Hata varsa model otomatik düzeltme döngüsüne girer (self-healing, en fazla 3 deneme).
-4. Doğrulamadan geçen blueprint `blueprints/<id>/README.md` altına kaydedilir, ana `README.md` güncellenir ve `main` dalına pushlanır.
+4. Doğrulamadan geçen blueprint `blueprints/<id>/README.md` altına kaydedilir, ana `README.md` güncellenir ve insan incelemesi (**Code Review → Approve → Merge**) için `github-actions[bot]` tarafından otomatik **Pull Request** açılır.
 
 ## Kurulum (GitHub Secrets)
 

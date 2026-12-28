@@ -239,6 +239,8 @@ class TestSystemDesignBlueprints(unittest.TestCase):
         workflow = (PROJECT_ROOT / ".github" / "workflows" / "daily_blueprint.yml").read_text(encoding="utf-8")
         self.assertIn('cron: "0 6-21 * * *"', workflow)
         self.assertIn("has_new_blueprint == 'true'", workflow)
+        self.assertIn("pull-requests: write", workflow)
+        self.assertIn("gh pr create", workflow)
 
         # Repo icinde uretilmis tum blueprint'ler de kalite kapisindan gecmeli
         blueprints_root = PROJECT_ROOT / "blueprints"
