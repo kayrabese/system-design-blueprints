@@ -248,7 +248,7 @@ class TestSystemDesignBlueprints(unittest.TestCase):
         self.assertIn('cron: "0 6-21 * * *"', workflow)
         self.assertIn("has_new_blueprint == 'true'", workflow)
         self.assertIn("pull-requests: write", workflow)
-        self.assertIn("GH_TOKEN: ${{ secrets.GH_PAT }}", workflow)
+        self.assertIn("GH_TOKEN: ${{ github.token }}", workflow)
         self.assertIn("gh pr create", workflow)
 
         # Repo icinde uretilmis tum blueprint'ler de kalite kapisindan gecmeli

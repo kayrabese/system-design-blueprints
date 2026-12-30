@@ -19,9 +19,10 @@ Repo ayarlarından **Settings → Secrets and variables → Actions** altına ek
 | Secret Adı | Zorunlu mu? | Açıklama |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | Evet | Google AI Studio Gemini API anahtarı |
-| `GH_PAT` | Evet | Otomatik PR açmak için `Pull requests: Read and write` iznine sahip fine-grained GitHub token'ı |
 | `COMMIT_EMAIL` | Önerilen | GitHub hesabına bağlı e-posta (contribution grafiğinde görünmesi için) |
 | `COMMIT_NAME` | Opsiyonel | Commit yazarı adı (varsayılan: GitHub kullanıcı adın) |
+
+> **Not:** Otomatik PR açabilmek için **Settings → Actions → General → Workflow permissions** altında *"Allow GitHub Actions to create and approve pull requests"* seçeneği etkin olmalıdır (`github.token` kullanılır).
 
 ## Sistem Tasarımı Arşivi
 
