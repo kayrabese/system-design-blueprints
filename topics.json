@@ -5,7 +5,8 @@
     "category": "Core Web Systems",
     "scale": "100M DAU · 10:1 Read/Write",
     "description": "Base62 ID üretimi, dağıtık anahtar servisi, önbellekleme ve 301/302 yönlendirme mimarisi.",
-    "status": "pending"
+    "status": "completed",
+    "completed_at": "2027-01-01"
   },
   {
     "id": "002_distributed_rate_limiter",
