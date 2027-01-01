@@ -27,4 +27,4 @@ Repo ayarlarından **Settings → Secrets and variables → Actions** altına ek
 ## Sistem Tasarımı Arşivi
 
 <!-- BLUEPRINT_LIST -->
-*İlk otomatik sistem tasarımı blueprint'i bekleniyor...*
+- **[Yüksek Ölçekli URL Kısaltıcı (TinyURL)](./blueprints/001_url_shortener/README.md)** `Core Web Systems` · `100M DAU · 10:1 Read/Write` — Base62 ID üretimi, dağıtık anahtar servisi, önbellekleme ve 301/302 yönlendirme mimarisi.
